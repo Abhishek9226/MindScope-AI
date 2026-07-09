@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧠 MindScope AI v4.0
+# 🧠 MindScope AI 
 
 ### Student Depression Analytics & Early Risk Intelligence Platform
 
