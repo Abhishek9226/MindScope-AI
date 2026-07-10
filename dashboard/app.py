@@ -169,11 +169,13 @@ RISK_C={"Critical":"#ef4444","High":"#f59e0b","Moderate":"#6366f1","Low":"#10b98
 PAL=["#6366f1","#06b6d4","#10b981","#f59e0b","#ef4444","#ec4899","#8b5cf6","#f97316","#84cc16","#14b8a6"]
 
 def P(fig,h=320,title="",leg=False):
+    # FIX: Never pass title=None — set text="" to suppress "undefined" rendering
+    title_cfg = dict(text=title, font=dict(family="Syne",size=14,color="#e2e8f0"), pad=dict(b=12)) if title else dict(text="")
     fig.update_layout(
         height=h,paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(15,23,42,0.4)",
         font=dict(family="Inter",color="#64748b",size=11),
-        title=dict(text=title,font=dict(family="Syne",size=14,color="#e2e8f0"),pad=dict(b=12)) if title else None,
-        margin=dict(l=45,r=20,t=50 if title else 20,b=40),showlegend=leg,
+        title=title_cfg,
+        margin=dict(l=45,r=20,t=50 if title else 10,b=40),showlegend=leg,
         legend=dict(bgcolor="rgba(10,13,22,0.8)",bordercolor="rgba(99,102,241,0.2)",borderwidth=1,font=dict(size=11,color="#94a3b8")),
         hoverlabel=dict(bgcolor="#0f172a",bordercolor="rgba(99,102,241,0.3)",font=dict(family="Inter",size=12,color="#e2e8f0")),
     )
@@ -479,9 +481,9 @@ if page=="executive":
 elif page=="students":
     TITLE("👤","Student Analytics Registry",f"{N:,} records · Individual mental health profiles")
     f1,f2,f3=st.columns([3,1,1])
-    with f1: srch=st.text_input("","",placeholder="🔍  Search ID, department, university...",label_visibility="collapsed")
-    with f2: rl=st.selectbox("Risk",["All","Critical","High","Moderate","Low"],label_visibility="collapsed")
-    with f3: dp=st.selectbox("Dept",["All"]+sorted(df["Department"].unique().tolist()),label_visibility="collapsed")
+    with f1: srch=st.text_input("Search students","",placeholder="🔍  Search ID, department, university...",label_visibility="collapsed")
+    with f2: rl=st.selectbox("Filter by Risk",["All","Critical","High","Moderate","Low"],label_visibility="collapsed")
+    with f3: dp=st.selectbox("Filter by Department",["All"]+sorted(df["Department"].unique().tolist()),label_visibility="collapsed")
     disp=df.copy()
     if srch: disp=disp[disp.apply(lambda r:srch.lower() in str(r["Student_ID"]).lower() or srch.lower() in str(r["Department"]).lower() or srch.lower() in str(r["University"]).lower(),axis=1)]
     if rl!="All": disp=disp[disp["Depression_Risk_Level"]==rl]
@@ -660,7 +662,7 @@ elif page=="segments":
     cols5=st.columns(5)
     for i,s in enumerate(SEGS):
         with cols5[i%5]:
-            if st.button(f"{s['icon']}",key=f"sb{i}",help=s["name"],use_container_width=True):
+            if st.button(f"{s['icon']} {s['name']}",key=f"sb{i}",use_container_width=True,help=s["name"]):
                 st.session_state.sel=None if st.session_state.sel==s["name"] else s["name"]
             st.markdown(f"""<div style="text-align:center;padding:0 0 14px;">
 <div style="font-size:11px;font-weight:700;color:{'#e2e8f0' if st.session_state.sel==s['name'] else '#94a3b8'};font-family:Syne,sans-serif;line-height:1.3;margin-bottom:3px;">{s['name']}</div>
@@ -820,7 +822,7 @@ elif page=="intervention":
         co1,co2=st.columns([1,1])
         with co1:
             st.markdown("#### Find Student")
-            sid=st.text_input("Student ID","",placeholder="e.g. STU00042")
+            sid=st.text_input("Student ID","",placeholder="e.g. STU00042",label_visibility="collapsed")
             c1b,c2b=st.columns(2)
             with c1b: gen=st.button("🎲 Random Critical",use_container_width=True)
             with c2b: ana=st.button("🔍 Analyze",type="primary",use_container_width=True)
