@@ -182,18 +182,27 @@ streamlit run dashboard/app.py
 
 ---
 
-# 📸 Dashboard Preview
+# 📸 Application Preview
+## 🚀 Executive Intelligence Center
 
-> Add screenshots here after deployment.
+![Executive Dashboard](assets/screenshots/executive_dashboard.png)
 
-Example:
+## 🌿 Lifestyle Analytics
 
-```
-assets/dashboard.png
-assets/predictor.png
-assets/analytics.png
-assets/shap.png
-```
+![Lifestyle Analytics](assets/screenshots/lifestyle_analytics.png)
+
+## 🧩 Behavioral Segmentation
+
+![Behavioral Segmentation](assets/screenshots/behavioral_segmentation.png)
+
+## 🤖 Machine Learning Benchmark
+
+![ML Benchmark](assets/screenshots/ml_benchmark.png)
+
+## 🔬 Explainable AI (SHAP)
+
+![SHAP Analysis](assets/screenshots/shap_analysis.png)
+
 
 ---
 
