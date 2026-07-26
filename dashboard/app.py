@@ -591,7 +591,7 @@ elif page=="mental":
         mc=["Depression_Score","Anxiety_Score","Stress_Level","Burnout_Level","Sleep_Hours","Financial_Stress","Social_Media_Usage","Academic_Pressure","Mental_Wellness_Index","Social_Isolation_Index"]
         corr=df[mc].corr().round(2)
         short=[c2.replace("_Score","").replace("_Level","").replace("_"," ").title() for c2 in mc]
-        fig=go.Figure(go.Heatmap(z=corr.values,x=short,y=short,colorscale="RdBu_r",zmin=-1,zmax=1,text=corr.values,texttemplate="%{text:.2f}",textfont=dict(size=10,color="white"),hovertemplate="<b>%{x}</b> × <b>%{y}</b><br>r = %{z:.2f}<extra></extra>",colorbar=dict(title="r",tickfont=dict(color="#94a3b8"),titlefont=dict(color="#94a3b8"))))
+        fig=go.Figure(go.Heatmap(z=corr.values,x=short,y=short,colorscale="RdBu_r",zmin=-1,zmax=1,text=corr.values,texttemplate="%{text:.2f}",textfont=dict(size=10,color="white"),hovertemplate="<b>%{x}</b> × <b>%{y}</b><br>r = %{z:.2f}<extra></extra>",colorbar=dict(title=dict(text="r",font=dict(color="#94a3b8")),tickfont=dict(color="#94a3b8"))))
         fig=P(fig,440)
         fig.update_xaxes(tickangle=-30,gridcolor="rgba(0,0,0,0)"); fig.update_yaxes(gridcolor="rgba(0,0,0,0)")
         st.plotly_chart(fig,use_container_width=True,config={"displayModeBar":False}); CE()
